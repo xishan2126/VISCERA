@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030205">
+<title>Viscera — Liquid Audio</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+</head>
+<body class="day">
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="i-exit" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+ <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q5 6 0 12"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM17 10l5 5m0-5-5 5"/></symbol>
+ <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 4.8q0-1.9 1.6-1L21 11q1.6 1 0 2L8.1 20.2q-1.6.9-1.6-1Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4.2" d="M8 5v14m8-14v14"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><rect width="14" height="14" x="5" y="5" rx="2" fill="currentColor"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></symbol>
+ <symbol id="i-tab" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M3 9h18m-15-2.5h1"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M3 14v6h18v-6M12 16V3m-6 6 6-6 6 6"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5 5Q5 3 7 4L18 12 7 20Q5 21 5 19Z"/><path stroke-width="3" d="M19 5v14"/></symbol>
+</svg>
+<main>
+ <div class="shade"></div>
+ <canvas id="dust" aria-hidden="true"></canvas>
+ <canvas id="stage" aria-label="Liquid glass visualizer."></canvas>
+ <header>
+  <button class="logo" id="brand"><img src="mark.svg" alt="">Viscera</button>
+  <nav><button id="visualizer">Visualizer</button><button id="presets">Presets</button><button id="about">About</button></nav>
+  <div class="actions">
+    <button id="theme" role="switch" aria-label="Night mode" aria-checked="false">
+     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+     <svg viewBox="0 0 24 24"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg>
+    </button><button id="launch">Launch app</button>
+  </div>
+ </header>
+ <div class="hero">
+   <div class="kicker"><div class="levels"><i></i><i></i><i></i><i></i></div>3D music visualizer</div>
+   <h1>Sound in <br>motion<span>.</span></h1>
+   <p>Turn your music into flowing <br>3D visuals in real time.</p>
+   <div class="ctas">
+    <button id="upload"><svg><use href="#i-upload"/></svg>Upload audio</button>
+    <button id="demo"><span><svg><use href="#i-play"/></svg></span>Try demo</button>
+   </div>
+ </div>
+ <footer>
+  <div class="track">
+    <img src="cover.jpg" width="70" height="70" alt="">
+    <div class="meta"><strong id="title">Undertow</strong><span id="artist">Viscera Studio</span></div>
+  </div>
+  <div class="transport">
+    <button id="prev" aria-label="Previous visual preset" title="Previous visual preset"><svg><use href="#i-next"/></svg></button>
+    <button id="play" aria-label="Play" title="Play (Space)"><svg><use href="#i-play"/></svg></button>
+    <button id="next" aria-label="Next visual preset" title="Next visual preset"><svg><use href="#i-next"/></svg></button>
+  </div>
+  <div id="timeline">
+   <time id="now">0:00</time>
+   <div class="strip"><canvas id="wave"></canvas><input aria-label="Seek" id="progress" step=".01" value="0" max="64" type="range"></div>
+   <time id="end">1:04</time>
+  </div>
+  <div class="buttons">
+   <div id="volume"><button id="mute" aria-label="Mute"><svg><use href="#i-speaker"/></svg></button><div class="volume-pop"><input type="range" id="gain" min="0" max="1" step=".01" value=".72" aria-label="Volume"></div></div>
+   <button id="source" title="Audio source" aria-label="Audio source" aria-controls="sources" aria-expanded="false"><svg><use href="#i-wave"/></svg></button>
+   <button id="controls" title="Controls" aria-label="Controls" aria-controls="panel" aria-expanded="false"><svg><use href="#i-sliders"/></svg></button>
+   <button id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg><use href="#i-full"/></svg></button>
+  </div>
+ </footer>
+ <section id="info" hidden>
+  <div class="heading">About Viscera<button aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+  <p>Viscera turns sound into a moving glass sculpture. Bass pushes waves around the loop, mids bend its shape, and treble draws fine lines through the glass.</p>
+  <p>Upload a song, play the demo, or use the waveform button to listen to another tab or a microphone. Audio is processed on this device.</p>
+  <p>The camera moves automatically. The sun and moon switch between day and night. Use the skip buttons to change forms. Press Space for playback or F for fullscreen.</p>
+ </section>
+ <section id="library" hidden>
+  <div class="heading">Presets<button aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+  <div class="options"><button data-mode="0" aria-pressed="true"><img src="prism.jpg" alt="">Liquid glass</button><button data-mode="1"><img src="halo.jpg" alt="">Halo</button><button data-mode="2"><img src="helix.jpg" alt="">Helix</button></div>
+ </section>
+ <section id="sources" hidden aria-label="Audio source">
+  <div class="heading">Audio source<button aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+  <button data-src="demo" aria-pressed="true"><svg><use href="#i-wave"/></svg>Undertow</button>
+  <button data-src="file"><svg><use href="#i-file"/></svg>Open audio file</button>
+  <button data-src="share"><svg><use href="#i-tab"/></svg>Share tab audio</button>
+  <button data-src="mic"><svg><use href="#i-mic"/></svg>Microphone</button>
+  <p id="shareHelp">For music playing in another tab, pick that tab and enable audio sharing. Audio stays on your device.</p>
+ </section>
+ <section id="panel" hidden aria-label="Visualizer settings">
+  <div class="heading">Controls<button aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+  <label>Finish<span id="finish">Prism</span></label>
+  <div id="palette"></div>
+  <label for="sensitivity">Sensitivity<output>1.0×</output></label>
+  <input id="sensitivity" type="range" min="0" max="2" step=".1" value="1">
+  <label for="speed">Flow speed<output>1.0×</output></label>
+  <input id="speed" type="range" min="0" max="2" step=".1" value="1">
+  <label for="twist">Twist<output>1.0×</output></label>
+  <input id="twist" type="range" min=".1" max="2" step=".1" value="1">
+  <button id="reset">Reset visuals</button>
+ </section>
+ <div role="status" id="message" hidden></div>
+ <div id="drop" hidden>Drop an audio file</div>
+ <input type="file" accept="audio/*,.flac,.wav,.mp3,.m4a,.ogg" id="file" hidden>
+ <audio id="player" src="undertow.mp3" preload="auto" loop playsinline></audio>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>
