@@ -185,6 +185,8 @@ window.onkeydown=e=>{
  if(e.key==='ArrowLeft')$('prev').click()
  if(e.key==='ArrowRight')$('next').click()
 }
+// Less motion when the visitor's device asks for it: the sculpture still follows the music, gently
+const pace=matchMedia('(prefers-reduced-motion: reduce)').matches?.3:1
 let drift=0,clock=0,last=0,slow=0,focusAmount=0,studioAmount=0
 const levels=document.querySelectorAll('.levels i')
 function loop(now){
@@ -198,7 +200,7 @@ function loop(now){
  twist+=($('twist').value-twist)*mix
  let [bass,mids,high,transient]=band.map(x=>Math.min(1.4,x*react))
  drift+=(.43*bass+.63*mids+.25*transient-drift)*(1-Math.exp(-dt*6))
- clock+=dt*speed*(.81+drift)
+ clock+=dt*speed*pace*(.81+drift)
  art.update(clock,bass,mids,high,twist,mode,dt,transient)
  levels.forEach((el,i)=>el.style.transform='scaleY('+(1+band[i]*.45)+')')
  const t=clock
